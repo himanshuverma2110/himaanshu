@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Father's Day Wishes | Animated Gallery</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0f1419;
+            --secondary-dark: #1a202c;
+            --text-light: #f8f9fa;
+            --text-muted: #a0aec0;
+            --gold: #fbbf24;
+            --rose: #f43f5e;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --cyan: #06b6d4;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a1f2e 100%);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--gold);
+            top: -10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--rose);
+            bottom: -10%;
+            left: -5%;
+            animation-delay: 2s;
+        }
+
+        .circle-3 {
+            width: 350px;
+            height: 350px;
+            background: var(--purple);
+            top: 50%;
+            left: -10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        /* ========== PASSWORD SCREEN ========== */
+        .password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a1f2e 100%);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .password-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-100%);
+        }
+
+        .password-container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* Lock Icon Animation */
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: lockBounce 0.6s ease;
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.3));
+        }
+
+        @keyframes lockBounce {
+            0% { transform: scale(0) rotate(-180deg); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .lock-icon.unlock {
+            animation: unlock 0.6s ease forwards;
+        }
+
+        @keyframes unlock {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(30deg); opacity: 0; }
+        }
+
+        .lock-icon.error {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .password-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, var(--gold), var(--rose), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .password-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 2rem;
+            text-align: center;
+            letter-spacing: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(251, 191, 36, 0.1);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+        }
+
+        .password-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .submit-btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(251, 191, 36, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .error-message {
+            color: var(--rose);
+            font-weight: 600;
+            margin-top: 1rem;
+            animation: slideInDown 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== GALLERY SCREEN ========== */
+        .gallery-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            overflow-y: auto;
+            z-index: 500;
+        }
+
+        .gallery-screen.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gallery-content {
+            padding: 3rem 2rem;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease 0.3s both;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            background: linear-gradient(135deg, var(--gold), var(--rose), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .gallery-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background: var(--secondary-dark);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: scaleIn 0.6s ease both;
+        }
+
+        .image-card:nth-child(1) { animation-delay: 0.4s; }
+        .image-card:nth-child(2) { animation-delay: 0.5s; }
+        .image-card:nth-child(3) { animation-delay: 0.6s; }
+        .image-card:nth-child(n+4) { animation-delay: 0.7s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(244, 63, 94, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .image-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .overlay-icon {
+            font-size: 2.5rem;
+            animation: bounce 0.8s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .password-container {
+                padding: 1.5rem;
+            }
+
+            .password-title {
+                font-size: 2rem;
+            }
+
+            .password-input {
+                font-size: 1.5rem;
+                letter-spacing: 0.3rem;
+                padding: 0.8rem;
+            }
+
+            .gallery-content {
+                padding: 2rem 1rem;
+            }
+
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .gallery-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ========== UTILITY ========== */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(248, 249, 250, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--gold);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="background-elements">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+    </div>
+
+    <!-- PASSWORD SCREEN -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-container">
+            <div class="lock-icon" id="lockIcon">🔒</div>
+            
+            <h1 class="password-title">Father's Day Wishes</h1>
+            
+            <p class="password-subtitle">
+                A collection of precious moments and memories. Enter the password to unlock the gallery.
+            </p>
+
+            <form class="password-form" id="passwordForm">
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        class="password-input" 
+                        placeholder="••••" 
+                        maxlength="4"
+                        required
+                    >
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span id="btnText">Unlock Gallery</span>
+                </button>
+                <div id="errorMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- GALLERY SCREEN -->
+    <div class="gallery-screen" id="galleryScreen">
+        <div class="gallery-content">
+            <div class="gallery-header">
+                <h1 class="gallery-title">✨ Father's Day Wishes ✨</h1>
+                <p class="gallery-subtitle">
+                    Celebrating the moments that matter most. A tribute to love, guidance, and cherished memories with Dad.
+                </p>
+            </div>
+
+            <div class="image-grid" id="imageGrid">
+                <!-- Sample images - Replace these with your own images -->
+                <div class="image-card">
+                    <img src="papa1.jpg.jpg" alt="Dad memory">
+                    <div class="image-overlay">
+                        <span class="overlay-icon">❤️</span>
+                    </div>
+                </div>
+
+                <div class="image-card">
+                    <img src="papa2.jpg" alt="Dad moment">
+                    <div class="image-overlay">
+                        <span class="overlay-icon">🎉</span>
+                    </div>
+                </div>
+
+                <div class="image-card">
+                    <img src="papa3.jpg" alt="Family time">
+                    <div class="image-overlay">
+                        <span class="overlay-icon">👨‍👧‍👦</span>
+                    </div>
+                </div>
+
+                <div class="image-card">
+                    <img src="papa4.jpg" alt="Precious moment">
+                    <div class="image-overlay">
+                        <span class="overlay-icon">✨</span>
+                    </div>
+                </div>
+
+                <div class="image-card">
+                    <img src="papa5.jpg" alt="Happy times">
+                    <div class="image-overlay">
+                        <span class="overlay-icon">😊</span>
+                    </div>
+                </div>
+
+                <div class="image-card">
+                    <img src="papa6.jpg" alt="Memory">
+                    <div class="image-overlay">
+                        <span class="overlay-icon">📸</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = '8684';
+        const passwordScreen = document.getElementById('passwordScreen');
+        const galleryScreen = document.getElementById('galleryScreen');
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const lockIcon = document.getElementById('lockIcon');
+        const errorMessage = document.getElementById('errorMessage');
+        const btnText = document.getElementById('btnText');
+
+        let attempts = 0;
+
+        // Handle password submission
+        passwordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const enteredPassword = passwordInput.value;
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                // Correct password
+                unlockGallery();
+            } else {
+                // Wrong password
+                wrongPassword();
+            }
+        });
+
+        function unlockGallery() {
+            // Animate lock unlock
+            lockIcon.classList.add('unlock');
+            
+            // Show success message
+            errorMessage.innerHTML = '<span style="color: var(--gold);">✓ Access Granted!</span>';
+            btnText.textContent = 'Opening Gallery...';
+            
+            // Add loading animation
+            btnText.parentElement.classList.add('loading');
+            
+            setTimeout(() => {
+                // Hide password screen
+                passwordScreen.classList.add('hidden');
+                
+                // Show gallery
+                galleryScreen.classList.add('visible');
+                
+                // Reset form
+                passwordForm.reset();
+            }, 800);
+        }
+
+        function wrongPassword() {
+            // Shake animation
+            lockIcon.classList.add('error');
+            
+            // Show error message
+            errorMessage.innerHTML = '<span>❌ Wrong Password! Try Again</span>';
+            
+            // Clear input
+            passwordInput.value = '';
+            
+            // Remove shake animation class after animation ends
+            setTimeout(() => {
+                lockIcon.classList.remove('error');
+            }, 400);
+            
+            attempts++;
+            if (attempts > 2) {
+                errorMessage.innerHTML += '<span style="display: block; font-size: 0.9rem; margin-top: 0.5rem;">Hint: Think of a memorable number</span>';
+            }
+        }
+
+        // Real-time password display feedback
+        passwordInput.addEventListener('input', (e) => {
+            if (e.target.value.length > 0) {
+                lockIcon.style.filter = 'drop-shadow(0 0 15px rgba(251, 191, 36, 0.5))';
+            } else {
+                lockIcon.style.filter = 'drop-shadow(0 0 10px rgba(251, 191, 36, 0.3))';
+            }
+        });
+
+        // Only allow numbers
+        passwordInput.addEventListener('keypress', (e) => {
+            if (!/[0-9]/.test(e.key)) {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>
